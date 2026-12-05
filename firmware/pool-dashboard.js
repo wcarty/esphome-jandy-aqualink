@@ -406,7 +406,7 @@
     };
     syncSlider("aq-sl-pool", "aq-g-pool-set-lbl", "TARGET: ", "°F", "number-pool_heat_setpoint", null);
     syncSlider("aq-sl-spa", "aq-g-spa-set-lbl", "TARGET: ", "°F", "number-spa_heat_setpoint", null);
-    syncSlider("aq-sl-salt", "aq-g-salt-set-lbl", "Target: ", "%", "number-pool_salt_chlorinator_setpoint", swgNum);
+    syncSlider("aq-sl-salt", "aq-g-salt-set-lbl", "Target: ", "%", null, !isNaN(swgNum) ? swgNum : num("number-pool_salt_chlorinator_setpoint"));
 
     const gen = val("binary_sensor-pool_salt_chlorinator_generating");
     if (gen) {
