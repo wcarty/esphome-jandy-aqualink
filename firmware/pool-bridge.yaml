@@ -200,11 +200,11 @@ switch:
   - platform: template
     name: "Pool Light"
     id: pool_light
-    lambda: "return id(jandy_comp).cleaner_on();"
+    lambda: "return id(jandy_comp).pool_light_on();"
     turn_on_action:
-      - lambda: "if (!id(jandy_comp).cleaner_on()) id(jandy_comp).arm_key(0x05);"
+      - lambda: "if (!id(jandy_comp).pool_light_on()) id(jandy_comp).arm_key(0x05);"
     turn_off_action:
-      - lambda: "if (id(jandy_comp).cleaner_on()) id(jandy_comp).arm_key(0x05);"
+      - lambda: "if (id(jandy_comp).pool_light_on()) id(jandy_comp).arm_key(0x05);"
 
   - platform: template
     name: "Pool Color Wheel"

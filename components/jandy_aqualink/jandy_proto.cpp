@@ -68,12 +68,12 @@ KeypadStatus decode_keypad_status(const Frame &f) {
   if (f.cmd() != CMD_STATUS) return s;
   s.valid = true;
   s.air_blower = status_bit(f, 1, 6);
-  s.cleaner = false;
   s.spa_mode = status_bit(f, 1, 2);
   s.filter_pump = status_bit(f, 1, 4);
   s.booster_pump = status_bit(f, 2, 0);
   s.spillover = status_bit(f, 0, 4);
   s.pool_light = status_bit(f, 1, 0);
+  s.cleaner = s.pool_light;  // AUX1 (byte 1 bit 0) is wired to Pool Light on this panel
   // Pool Heater (LED index 15 -> byte 3 bits 6/7) & Spa Heater (LED index 17 -> byte 4 bits 2/3)
   s.pool_heater = status_bit(f, 3, 6) || status_bit(f, 3, 7);
   s.spa_heater = status_bit(f, 4, 2) || status_bit(f, 4, 3);
