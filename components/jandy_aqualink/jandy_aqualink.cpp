@@ -338,9 +338,7 @@ void JandyAqualink::task_loop() {
         if (ts.has_watts) iaq_watts_ = ts.watts;
         iaq_water_mode_ = iaq_reader_.water_mode();
         iaq_current_page_ = iaq_reader_.current_page();
-        if (iaq_reader_.has_pool_heat()) he_pool_ = iaq_reader_.pool_heat_enabled() ? 1 : 0;
-        if (iaq_reader_.has_spa_heat()) he_spa_ = iaq_reader_.spa_heat_enabled() ? 1 : 0;
-        if (iaq_reader_.has_pool_light()) home_pool_light_ = iaq_reader_.pool_light_on() ? 1 : 0;
+        // Pool/Spa Heater and Pool Light hardware states are tracked from 09/02 STATUS LEDs.
         // After a requested STATUS read completes (page end on the status page),
         // arm HOME so the panel resumes pushing temperatures.
         if (iaq_return_home_ && f.cmd() == 0x28 &&
@@ -1679,9 +1677,7 @@ void JandyAqualink::observe_frame(const jandy::Frame &f) {
     if (ts.has_air) t_air_ = ts.air;
     if (ts.has_pool) t_pool_ = ts.pool;
     if (ts.has_spa) t_spa_ = ts.spa;
-    if (iaq_reader_.has_pool_heat()) he_pool_ = iaq_reader_.pool_heat_enabled() ? 1 : 0;
-    if (iaq_reader_.has_spa_heat()) he_spa_ = iaq_reader_.spa_heat_enabled() ? 1 : 0;
-    if (iaq_reader_.has_pool_light()) home_pool_light_ = iaq_reader_.pool_light_on() ? 1 : 0;
+    // Pool/Spa Heater and Pool Light hardware states are tracked from 09/02 STATUS LEDs.
     portEXIT_CRITICAL(&mux_);
   }
   if (epump_reader_.state.has_rpm || epump_reader_.state.has_watts) {
