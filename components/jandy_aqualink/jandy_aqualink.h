@@ -122,7 +122,6 @@ class JandyAqualink : public Component {
   // the allowlist, which excludes the heaters. Sends exactly one key.
   void iaq_press(uint8_t key);
   bool filter_pump_on() const { return cs_pump_ == 1; }
-  bool cleaner_on() const { return cs_cleaner_ == 1; }
   bool air_blower_on() const { return cs_blower_ == 1; }
   bool booster_pump_on() const { return cs_booster_ == 1; }
   bool spillover_on() const { return cs_spillover_ == 1; }
