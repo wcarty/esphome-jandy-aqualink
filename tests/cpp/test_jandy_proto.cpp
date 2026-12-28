@@ -142,15 +142,19 @@ void test_keypad_status_and_heaters() {
   EXPECT_FALSE(s1.pool_heater);
   EXPECT_FALSE(s1.spa_heater);
 
-  // Pool Heater: byte 3 bit 6 (enabled) and bit 7 (heating).
+  // Pool Heater: LED 14 (heating: byte 3 bits 4/5) & LED 15 (enabled: byte 3 bits 6/7).
+  EXPECT_TRUE(decode_keypad_status(make_frame(0x09, CMD_STATUS, {0, 0, 0, 0x10, 0})).pool_heater);
+  EXPECT_TRUE(decode_keypad_status(make_frame(0x09, CMD_STATUS, {0, 0, 0, 0x20, 0})).pool_heater);
   EXPECT_TRUE(decode_keypad_status(make_frame(0x09, CMD_STATUS, {0, 0, 0, 0x40, 0})).pool_heater);
   EXPECT_TRUE(decode_keypad_status(make_frame(0x09, CMD_STATUS, {0, 0, 0, 0x80, 0})).pool_heater);
-  EXPECT_FALSE(decode_keypad_status(make_frame(0x09, CMD_STATUS, {0, 0, 0, 0x3F, 0})).pool_heater);
+  EXPECT_FALSE(decode_keypad_status(make_frame(0x09, CMD_STATUS, {0, 0, 0, 0x0F, 0})).pool_heater);
 
-  // Spa Heater: byte 4 bit 2 (enabled) and bit 3 (heating).
+  // Spa Heater: LED 16 (heating: byte 4 bits 0/1) & LED 17 (enabled: byte 4 bits 2/3).
+  EXPECT_TRUE(decode_keypad_status(make_frame(0x09, CMD_STATUS, {0, 0, 0, 0, 0x01})).spa_heater);
+  EXPECT_TRUE(decode_keypad_status(make_frame(0x09, CMD_STATUS, {0, 0, 0, 0, 0x02})).spa_heater);
   EXPECT_TRUE(decode_keypad_status(make_frame(0x09, CMD_STATUS, {0, 0, 0, 0, 0x04})).spa_heater);
   EXPECT_TRUE(decode_keypad_status(make_frame(0x09, CMD_STATUS, {0, 0, 0, 0, 0x08})).spa_heater);
-  EXPECT_FALSE(decode_keypad_status(make_frame(0x09, CMD_STATUS, {0, 0, 0, 0, 0xF3})).spa_heater);
+  EXPECT_FALSE(decode_keypad_status(make_frame(0x09, CMD_STATUS, {0, 0, 0, 0, 0xF0})).spa_heater);
 }
 
 void test_chemistry_reader_truesense_and_tag21() {
