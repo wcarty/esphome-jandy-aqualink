@@ -261,10 +261,10 @@ async def to_code(config):
         cg.add(var.set_filter_pump_bs(b))
     if CONF_POOL_LIGHT_STATE in config:
         b = await binary_sensor.new_binary_sensor(config[CONF_POOL_LIGHT_STATE])
-        cg.add(var.set_cleaner_bs(b))
+        cg.add(var.set_pool_light_bs(b))
     elif CONF_CLEANER_STATE in config:
         b = await binary_sensor.new_binary_sensor(config[CONF_CLEANER_STATE])
-        cg.add(var.set_cleaner_bs(b))
+        cg.add(var.set_pool_light_bs(b))
     if CONF_BOOSTER_PUMP_STATE in config:
         b = await binary_sensor.new_binary_sensor(config[CONF_BOOSTER_PUMP_STATE])
         cg.add(var.set_booster_pump_bs(b))

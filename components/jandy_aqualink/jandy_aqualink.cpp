@@ -642,7 +642,7 @@ void JandyAqualink::set_filter_pump(bool on) {
 }
 
 void JandyAqualink::set_cleaner(bool on) {
-  set_tracked_toggle_(on, cs_cleaner_, jandy::KEY_IAQ_CLEANER, "Cleaner");
+  set_tracked_toggle_(on, cs_pool_light_, jandy::KEY_IAQ_CLEANER, "Pool Light");
 }
 
 void JandyAqualink::set_air_blower(bool on) {
@@ -1787,7 +1787,7 @@ void JandyAqualink::observe_frame(const jandy::Frame &f) {
       spa_ch = spa != cs_spa_;
       blow_ch = blow != cs_blower_;
       pump_ch = pump != cs_pump_;
-      clean_ch = clean != cs_cleaner_;
+      clean_ch = clean != cs_pool_light_;
       boost_ch = boost != cs_booster_;
       light_ch = light != home_pool_light_;
       spill_ch = spill != cs_spillover_;
@@ -1798,7 +1798,7 @@ void JandyAqualink::observe_frame(const jandy::Frame &f) {
       cs_spa_ = spa;
       cs_blower_ = blow;
       cs_pump_ = pump;
-      cs_cleaner_ = clean;
+      cs_pool_light_ = clean;
       cs_booster_ = boost;
       cs_spillover_ = spill;
       home_pool_light_ = light;
@@ -1808,7 +1808,7 @@ void JandyAqualink::observe_frame(const jandy::Frame &f) {
       if (spa_ch) ESP_LOGW(TAG, "STATUS CHANGE: spa_mode -> %d", spa);
       if (blow_ch) ESP_LOGW(TAG, "STATUS CHANGE: air_blower -> %d", blow);
       if (pump_ch) ESP_LOGW(TAG, "STATUS CHANGE: filter_pump -> %d", pump);
-      if (clean_ch) ESP_LOGW(TAG, "STATUS CHANGE: cleaner -> %d", clean);
+      if (clean_ch) ESP_LOGW(TAG, "STATUS CHANGE: pool_light -> %d", clean);
       if (boost_ch) ESP_LOGW(TAG, "STATUS CHANGE: booster_pump -> %d", boost);
       if (spill_ch) ESP_LOGW(TAG, "STATUS CHANGE: spillover -> %d", spill);
       if (light_ch) ESP_LOGW(TAG, "STATUS CHANGE: pool_light -> %d", light);
@@ -1968,7 +1968,7 @@ void JandyAqualink::loop() {
     spa_s = cs_spa_;
     blow_s = cs_blower_;
     pump_s = cs_pump_;
-    clean_s = cs_cleaner_;
+    clean_s = cs_pool_light_;
     boost_s = cs_booster_;
     spill_s = cs_spillover_;
     aux6_s = cs_aux6_;
@@ -1986,9 +1986,9 @@ void JandyAqualink::loop() {
       filter_pump_bs_->publish_state(pump_s != 0);
       pub_cs_pump_ = pump_s;
     }
-    if (cleaner_bs_ && clean_s >= 0 && clean_s != pub_cs_cleaner_) {
-      cleaner_bs_->publish_state(clean_s != 0);
-      pub_cs_cleaner_ = clean_s;
+    if (pool_light_bs_ && clean_s >= 0 && clean_s != pub_cs_pool_light_) {
+      pool_light_bs_->publish_state(clean_s != 0);
+      pub_cs_pool_light_ = clean_s;
     }
     if (booster_pump_bs_ && boost_s >= 0 && boost_s != pub_cs_booster_) {
       booster_pump_bs_->publish_state(boost_s != 0);
