@@ -74,9 +74,12 @@ KeypadStatus decode_keypad_status(const Frame &f) {
   s.spillover = status_bit(f, 0, 4);
   s.pool_light = status_bit(f, 1, 0);
   s.cleaner = s.pool_light;  // AUX1 (byte 1 bit 0) is wired to Pool Light on this panel
-  // Pool Heater (LED index 15 -> byte 3 bits 6/7) & Spa Heater (LED index 17 -> byte 4 bits 2/3)
-  s.pool_heater = status_bit(f, 3, 6) || status_bit(f, 3, 7);
-  s.spa_heater = status_bit(f, 4, 2) || status_bit(f, 4, 3);
+  // Pool Heater uses 2 LEDs: index 14 (HEATING: byte 3 bits 4/5) & index 15 (ENABLED: byte 3 bits 6/7)
+  // Spa Heater uses 2 LEDs: index 16 (HEATING: byte 4 bits 0/1) & index 17 (ENABLED: byte 4 bits 2/3)
+  s.pool_heater = status_bit(f, 3, 4) || status_bit(f, 3, 5) ||
+                  status_bit(f, 3, 6) || status_bit(f, 3, 7);
+  s.spa_heater = status_bit(f, 4, 0) || status_bit(f, 4, 1) ||
+                 status_bit(f, 4, 2) || status_bit(f, 4, 3);
   return s;
 }
 
