@@ -2010,7 +2010,7 @@ void JandyAqualink::loop() {
     if (freeze_protect_enabled_ && air > 0) {
       bool freeze = pub_freeze_protect_ ? (air < freeze_protect_temp_f_ + 2)
                                         : (air <= freeze_protect_temp_f_);
-      if (freeze_protect_bs_ && freeze != pub_freeze_protect_) {
+      if (freeze_protect_bs_ && (!freeze_protect_bs_->has_state() || freeze != pub_freeze_protect_)) {
         freeze_protect_bs_->publish_state(freeze);
       }
       pub_freeze_protect_ = freeze;
