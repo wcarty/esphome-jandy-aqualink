@@ -306,6 +306,31 @@ number:
     set_action:
       - lambda: "id(jandy_comp).set_swg_percent((uint8_t) x);"
 
+select:
+  - platform: template
+    name: "Pool Pump Speed Preset"
+    id: pool_pump_speed_preset
+    icon: "mdi:speedometer"
+    optimistic: true
+    restore_value: true
+    initial_option: "Skim (2500 RPM)"
+    options:
+      - "Eco (1500 RPM)"
+      - "Low (2000 RPM)"
+      - "Skim (2500 RPM)"
+      - "High (3000 RPM)"
+      - "Spa (3200 RPM)"
+    set_action:
+      - lambda: |-
+          uint16_t rpm = 2500;
+          if (x == "Eco (1500 RPM)") rpm = 1500;
+          else if (x == "Low (2000 RPM)") rpm = 2000;
+          else if (x == "Skim (2500 RPM)") rpm = 2500;
+          else if (x == "High (3000 RPM)") rpm = 3000;
+          else if (x == "Spa (3200 RPM)") rpm = 3200;
+          id(jandy_comp).set_pump_rpm(rpm);
+          id(pool_pump_speed_setpoint).publish_state(rpm);
+
 button:
   - platform: template
     name: "Pool Acid Emergency Stop"
